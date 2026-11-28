@@ -1,0 +1,14 @@
+services:
+  nexus:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - COINGECKO_API_URL=https://api.coingecko.com/api/v3
+    volumes:
+      - nexus-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  nexus-data:

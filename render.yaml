@@ -1,0 +1,26 @@
+# Render Blueprint — Nexus Exchange v13 (paper trading only)
+# Deploy: push this folder to a Git repo, then in Render:
+#   New + -> Blueprint -> select the repo -> Apply.
+# Or: New + -> Web Service -> connect repo -> Runtime: Node,
+#      Build Command: (leave empty), Start Command: node server.js
+services:
+  - type: web
+    name: nexus-exchange
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: COINGECKO_API_URL
+        value: https://api.coingecko.com/api/v3
+      - key: JWT_SECRET
+        generateValue: true
+    disk:
+      name: nexus-data
+      mountPath: /app/data
+      sizeGB: 1
