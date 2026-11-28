@@ -20,7 +20,11 @@ services:
         value: https://api.coingecko.com/api/v3
       - key: JWT_SECRET
         generateValue: true
-    disk:
-      name: nexus-data
-      mountPath: /app/data
-      sizeGB: 1
+    # NOTE: Truly free — NO persistent disk here.
+    # Render says: "Persistent disks attach to paid web services...
+    # Free web services cannot attach disks." A disk costs $0.25/GB/month
+    # and needs a paid ($7+/month) instance + a card on file.
+    # Trade-off of this free version: data in data/nexus.json is wiped
+    # on every redeploy / restart. Accounts start fresh after a redeploy.
+    # To keep data, upgrade the service to Starter ($7/month) and add a
+    # disk — see DEPLOY.md "Paid option" section.

@@ -17,7 +17,7 @@ No build step and no `npm install` — Node standard library only.
 
 ---
 
-## Option A — Render (recommended, free)
+## Option A — Render (recommended, free, NO card)
 
 1. Go to [render.com](https://render.com) → sign up / sign in → **New + → Blueprint**.
 2. Connect your GitHub repo and select it. Render reads `render.yaml` and
@@ -26,18 +26,41 @@ No build step and no `npm install` — Node standard library only.
    on the service page, e.g. `https://nexus-exchange.onrender.com`.
 4. Open it, sign up, and check **Status** — it should show CoinGecko OK.
 
+**Card / authorisation — read this first:**
+- A free Render web service does NOT need a credit card. Render's own
+  docs say no card is needed to create free instances; if you add one,
+  Render runs a $1 verification charge and refunds it.
+- If Render is asking you for a card on the Blueprint screen, do NOT
+  add it — cancel / go back. That usually means the Blueprint tried to
+  create something paid. The `render.yaml` in this package is now the
+  truly-free version: `plan: free`, no persistent disk.
+- **Why the disk was removed (correction, 2026-11-28):** Render says
+  "Persistent disks attach to paid web services... Free web services
+  cannot attach disks" and a disk costs $0.25/GB/month. The old
+  `render.yaml` had a 1 GB disk, so it was NOT free — it needed a paid
+  instance ($7+/month) and a card. That was my mistake, now fixed.
+
 Notes:
 - The Blueprint sets `PORT`, `COINGECKO_API_URL`, and generates a
   `JWT_SECRET` for you. No build command is needed.
-- It also attaches a **1 GB persistent disk at `/app/data`**. Without
-  that, `data/nexus.json` (all accounts, trades, holdings) is wiped on
-  every redeploy. The disk keeps it.
+- **Free trade-off — data does NOT survive redeploys:** without a disk,
+  `data/nexus.json` (all accounts, trades, holdings) is wiped on every
+  redeploy / restart. The site still works perfectly, you just sign up
+  again with a fresh $100,000 paper account after a redeploy. For a
+  demo this is fine.
 - Free plan: the service sleeps after ~15 minutes idle and takes
   ~30–60 seconds to wake on the first visit. That is normal — the
-  first load will be slow, then it is fast.
+  first load will be slow, then it is fast. 750 free instance hours
+  per workspace per month.
 - **Custom domain:** Service → Settings → Custom Domain → add yours,
   then add the CNAME Render shows at your DNS provider. HTTPS is
   automatic.
+
+### Paid option — only if you later want data to survive
+Upgrade the service to Starter ($7/month), then add a persistent disk
+($0.25/GB/month, 1 GB = $0.25/month) mounted at `/app/data`. That is
+when Render will ask for a card — and that $1 check is refunded.
+Do not do this unless you want to pay.
 
 ## Option B — Railway
 
